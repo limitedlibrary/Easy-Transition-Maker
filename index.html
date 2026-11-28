@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>簡単トランジションメーカー</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div id="app">
+  <header class="app-header">
+    <h1>簡単トランジションメーカー <span class="subtitle">Easy Transition Maker</span></h1>
+  </header>
+
+  <div class="main-layout">
+    <!-- 左: 演出プリセット一覧 -->
+    <aside class="panel presets-panel">
+      <h2 class="panel-title">演出プリセット</h2>
+      <ul id="presetList" class="preset-list"></ul>
+    </aside>
+
+    <!-- 中央: プレビュー + 再生操作/タイムライン -->
+    <section class="preview-area">
+      <div class="canvas-wrap">
+        <canvas id="previewCanvas" width="1280" height="720"></canvas>
+      </div>
+      <div class="playback-controls">
+        <div class="transport-buttons">
+          <button id="btnPlay" class="btn btn-icon" title="再生 / 一時停止" aria-label="再生・一時停止">▶</button>
+          <button id="btnReset" class="btn btn-icon" title="リセット" aria-label="リセット">⏮</button>
+          <label class="loop-toggle">
+            <input type="checkbox" id="chkLoop" checked />
+            <span>ループ再生</span>
+          </label>
+        </div>
+        <div class="timeline-row">
+          <input type="range" id="timelineSeek" class="timeline-seek" min="0" max="1000" step="1" value="0" />
+          <span id="timeLabel" class="time-label">0 / 1000 ms</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右: パラメータ設定 -->
+    <aside class="panel params-panel">
+
+      <details class="panel-section" open>
+        <summary>シーン A（切り替え前）</summary>
+        <div class="scene-editor" id="sceneAEditor"></div>
+      </details>
+
+      <details class="panel-section" open>
+        <summary>シーン B（切り替え後）</summary>
+        <div class="scene-editor" id="sceneBEditor"></div>
+      </details>
+
+      <details class="panel-section" open>
+        <summary>演出パラメータ: <span id="currentTransitionName">フェード</span></summary>
+        <p class="transition-desc" id="currentTransitionDesc"></p>
+        <div class="param-list" id="paramList"></div>
+      </details>
+
+      <details class="panel-section">
+        <summary>保存・読み込み</summary>
+        <div class="save-load-controls">
+          <button id="btnExportJson" class="btn btn-block">JSONファイルに書き出す</button>
+          <label class="btn btn-block file-btn">
+            JSONファイルを読み込む
+            <input type="file" id="fileImportJson" accept="application/json,.json" hidden />
+          </label>
+          <button id="btnSaveLocal" class="btn btn-block">ブラウザに保存する</button>
+          <button id="btnLoadLocal" class="btn btn-block">ブラウザから読み込む</button>
+          <button id="btnResetAll" class="btn btn-block btn-danger">初期設定に戻す</button>
+        </div>
+      </details>
+
+    </aside>
+  </div>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/easing.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/transitions.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
